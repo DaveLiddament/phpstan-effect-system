@@ -51,7 +51,7 @@ done_step
 
 step "Install Composer"
 if ! command -v composer >/dev/null; then
-  curl -fsSLo /tmp/composer.phar https://getcomposer.org/download/latest-stable/composer.phar
+  curl -fsSL --compressed -o /tmp/composer.phar https://getcomposer.org/download/latest-stable/composer.phar
   expected="$(curl -fsSL https://getcomposer.org/download/latest-stable/composer.phar.sha256)"
   echo "${expected%% *}  /tmp/composer.phar" | sha256sum -c --quiet
   sudo install -m 0755 /tmp/composer.phar /usr/local/bin/composer
